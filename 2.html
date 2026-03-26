@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>BIA VƯỜN NHÀ BI - Pro Max</title>
+  <style>
+    :root {
+      --bg: #070707;
+      --panel: #111111;
+      --panel-2: #171717;
+      --card: #151515;
+      --muted: #a2a2a2;
+      --line: rgba(255, 180, 0, 0.18);
+      --accent: #ffb400;
+      --accent-2: #ffd76a;
+      --text: #ffffff;
+      --success: #1fca72;
+      --danger: #ff5757;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --header-h: 72px;
+      --ban-h: 76px;
+      --tabs-h: 60px;
+      --cart-h: 86px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #191919 0%, var(--bg) 28%);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--cart-h) + 18px + var(--safe-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 100vw;
+      overflow: hidden;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(var(--header-h) + var(--safe-top));
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, #141414, #0f0f0f);
+      border: 1px solid rgba(255, 180, 0, 0.24);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 32px);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--accent), #ff9800);
+      color: #000;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(19px, 3vw, 24px);
+      color: var(--accent);
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ban-wrap {
+      position: sticky;
+      top: calc(var(--header-h) + var(--safe-top));
+      z-index: 1150;
+      padding: 10px 12px;
+      background: rgba(10, 10, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .ban-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, #171717, #101010);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .ban-label {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .ban-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid rgba(255, 180, 0, 0.3);
+      border-radius: 12px;
+      background: #222;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 16px;
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .ban-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 180, 0, 0.12);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-actions::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid rgba(255, 180, 0, 0.22);
+      background: #141414;
+      color: var(--accent-2);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .tab-container {
+      position: sticky;
+      top: calc(var(--header-h) + var(--safe-top) + var(--ban-h));
+      z-index: 1100;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 12px 12px;
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 180, 0, 0.12);
+      scrollbar-width: none;
+      scroll-padding-inline: 12px;
+    }
+
+    .tab-container::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: #151515;
+      color: #9c9c9c;
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, var(--accent), #f2a900);
+      color: #000;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 180, 0, 0.24);
+    }
+
+    .tab-btn:active,
+    .action-btn:active,
+    .qty-btn:active,
+    .send-btn:active,
+    .ghost-btn:active,
+    .cart-button:active,
+    .mini-btn:active {
+      transform: scale(0.97);
+    }
+
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      width: 100%;
+      touch-action: pan-y pinch-zoom;
+    }
+
+    .slider::-webkit-scrollbar { display: none; }
+
+    .page {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      scroll-snap-align: start;
+      padding: 16px 12px 120px;
+    }
+
+    .section-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255, 180, 0, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: linear-gradient(180deg, rgba(255,180,0,0.08), rgba(255,180,0,0.02));
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .items {
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      min-height: 92px;
+    }
+
+    .item-main {
+      min-width: 0;
+    }
+
+    .item-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 180, 0, 0.12);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .item-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f0f0f;
+      border: 1px solid rgba(255, 180, 0, 0.18);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--accent), #ff9d00);
+      color: #000;
+      font-size: 20px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-count {
+      min-width: 32px;
+      text-align: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .cart-summary {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 1400;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(24,24,24,0.98), rgba(12,12,12,0.98));
+      border: 1px solid rgba(255, 180, 0, 0.18);
+      border-radius: 22px;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.4);
+      padding: 14px;
+      backdrop-filter: blur(14px);
+    }
+
+    .cart-meta {
+      min-width: 0;
+    }
+
+    .cart-meta strong {
+      display: block;
+      color: var(--accent);
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .cart-meta span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 55vw;
+    }
+
+    .cart-button,
+    .send-btn,
+    .action-btn,
+    .ghost-btn,
+    .mini-btn {
+      border: 0;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-button,
+    .send-btn,
+    .action-btn {
+      background: linear-gradient(180deg, var(--accent), #ff9d00);
+      color: #000;
+      box-shadow: 0 8px 20px rgba(255, 180, 0, 0.28);
+    }
+
+    .cart-button {
+      padding: 13px 16px;
+      white-space: nowrap;
+    }
+
+    .ghost-btn,
+    .mini-btn {
+      background: #1a1a1a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .ghost-btn {
+      padding: 12px 14px;
+    }
+
+    .mini-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      display: none;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(10px);
+      padding: calc(18px + var(--safe-top)) 14px calc(18px + var(--safe-bottom));
+    }
+
+    .cart-panel {
+      width: min(820px, 100%);
+      max-height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #1a1a1a, #101010);
+      border: 1px solid rgba(255, 180, 0, 0.18);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .cart-title {
+      min-width: 0;
+    }
+
+    .cart-title h3 {
+      margin: 0 0 4px;
+      color: var(--accent);
+      font-size: 22px;
+    }
+
+    .cart-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .close-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #161616;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .cart-body {
+      overflow: auto;
+      padding: 14px 18px 8px;
+    }
+
+    .cart-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 12px;
+      padding: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+    }
+
+    .cart-item h4 {
+      margin: 0 0 4px;
+      font-size: 17px;
+    }
+
+    .cart-item-meta {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      border-radius: 14px;
+      padding: 12px;
+      background: #0d0d0d;
+      border: 1px solid rgba(255, 180, 0, 0.14);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .note-area:focus,
+    .global-note:focus,
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255,180,0,0.12);
+    }
+
+    .cart-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .global-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .global-box h4 {
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+
+    .global-note,
+    .search-input {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid rgba(255, 180, 0, 0.14);
+      background: #0d0d0d;
+      color: #fff;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .cart-footer {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: grid;
+      gap: 12px;
+      background: rgba(0,0,0,0.16);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cart-stats {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cart-stats strong { color: var(--accent); }
+
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .send-btn,
+    .ghost-btn {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 16px;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      top: calc(var(--header-h) + var(--safe-top) + 10px);
+      z-index: 1800;
+      display: grid;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      margin-left: auto;
+      max-width: min(420px, 100%);
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: #fff;
+      background: #171717;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-6px);
+      animation: toast-in 0.2s ease forwards;
+    }
+
+    .toast.success { border-color: rgba(31, 202, 114, 0.35); }
+    .toast.error { border-color: rgba(255, 87, 87, 0.35); }
+
+    .toolbar {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn,
+    .search-input {
+      min-height: 46px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 12px 6px;
+      font-size: 15px;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes toast-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 760px) {
+      .items {
+        grid-template-columns: 1fr 1fr;
+      }
+      .page {
+        padding-inline: 18px;
+      }
+      .toolbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+      .toolbar-row {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .item {
+        grid-template-columns: 1fr;
+      }
+      .item-right {
+        align-items: stretch;
+      }
+      .price {
+        font-size: 18px;
+      }
+      .qty-box {
+        justify-content: space-between;
+      }
+      .cart-summary {
+        align-items: stretch;
+      }
+      .cart-button { min-width: 132px; }
+      .footer-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark">🍺</div>
+        <h1>BIA VƯỜN NHÀ BI</h1>
+      </div>
+    </header>
+
+    <section class="ban-wrap">
+      <div class="ban-card">
+        <div class="ban-label">Bàn</div>
+        <input class="ban-input" list="danh-sach-ban" id="ban" placeholder="Chọn bàn hoặc nhập tên bàn..." autocomplete="off" />
+      </div>
+      <datalist id="danh-sach-ban">
+        <option value="Bàn lộc vừng trái"></option>
+        <option value="Bàn lộc vừng giữa"></option>
+        <option value="Bàn lộc vừng phải"></option>
+        <option value="Bàn đào tiên trái"></option>
+        <option value="Bàn đào tiên phải"></option>
+        <option value="Bàn cột đèn ngoài"></option>
+        <option value="Bàn cột đèn trong"></option>
+        <option value="Mang về"></option>
+      </datalist>
+      <div class="top-actions">
+        <div class="chip">Vuốt ngang để đổi nhóm món</div>
+        <div class="chip">Ghi chú riêng cho từng món</div>
+        <div class="chip">Tự lưu tạm theo bàn</div>
+      </div>
+    </section>
+
+    <nav class="tab-container" id="tabs"></nav>
+
+    <main>
+      <section class="toolbar">
+        <input id="search-input" class="search-input" type="search" placeholder="Tìm nhanh món ăn, đồ uống..." autocomplete="off" />
+        <div class="toolbar-row">
+          <button class="mini-btn" id="clear-search-btn" type="button">Xóa tìm</button>
+          <button class="mini-btn" id="reset-table-btn" type="button">Xóa bàn này</button>
+        </div>
+      </section>
+      <div class="slider" id="slider"></div>
+    </main>
+  </div>
+
+  <div class="cart-summary" id="cart-summary">
+    <div class="cart-meta">
+      <strong>🛒 <span id="total-items">0</span> món đã chọn</strong>
+      <span id="cart-subtitle">Chưa có món nào trong giỏ</span>
+    </div>
+    <button class="cart-button" id="open-cart-btn" type="button">Xem giỏ & gửi bếp</button>
+  </div>
+
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div class="cart-title">
+          <h3>Đơn đang chọn</h3>
+          <p id="cart-table-label">Chưa chọn bàn</p>
+        </div>
+        <button class="close-btn" id="close-cart-btn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="cart-body">
+        <div class="cart-list" id="cart-list"></div>
+        <div class="empty-state hidden" id="empty-cart-state">Chưa có món nào được chọn.</div>
+        <div class="global-box">
+          <h4>Ghi chú chung cho bàn</h4>
+          <textarea id="global-note" class="global-note" rows="3" placeholder="Ví dụ: Ra món nướng trước, ít cay, thêm đá riêng..."></textarea>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="footer-top">
+          <div class="cart-stats" id="cart-stats">Tổng: <strong>0</strong> món</div>
+          <div>
+            <button class="mini-btn" id="clear-cart-btn" type="button">Xóa toàn bộ giỏ</button>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button class="ghost-btn" id="save-draft-btn" type="button">Lưu tạm</button>
+          <button class="send-btn" id="send-btn" type="button">Gửi nhà bếp ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyynCNC9q0t3Wt9ZWTjF7UGjcM8ig8WA_2OFqvpgfPjDGKDKt34KePugzQw_nXPK_I/exec";
+    const STORAGE_KEY = "bia-vuon-nha-bi-promax-v1";
+
+    const MENU = [
+      {
+        id: "page-khai-vi",
+        title: "🥗 Khai vị",
+        shortTitle: "🥗 Khai vị",
+        items: [
+          ["01", "Đậu rán", "30k"],
+          ["02", "Đậu tẩm hành", "40k"],
+          ["03", "Nem chua", "40k"],
+          ["04", "Nem ngựa", "80k"],
+          ["05", "Giò bò", "60k"],
+          ["06", "Ngô chiên", "40k"],
+          ["07", "Cá chỉ vàng", "80k"],
+          ["08", "Cá mai chao", "110k"],
+          ["09", "Mực khô nướng", "150k"],
+          ["10", "Mướp đắng ruốc", "60k"],
+          ["11", "Tóp mỡ dưa chua", "100k"],
+          ["12", "Hến xúc phồng tôm", "100k"],
+          ["13", "Bò xúc phồng tôm", "130k"],
+          ["14", "Nộm tai heo", "100k"],
+          ["15", "Nộm bò", "130k"],
+          ["16", "Nộm sứa", "100k"],
+          ["17", "Trứng rán lá ngải", "60k"],
+          ["18", "Lưỡi lợn trần", "130k"],
+          ["19", "Quai lạc trần", "130k"]
+        ]
+      },
+      {
+        id: "page-nuong",
+        title: "🔥 Món nướng",
+        shortTitle: "🔥 Nướng",
+        items: [
+          ["01", "Gà nướng cả con", "300k"],
+          ["02", "Tôm nướng", "150k"],
+          ["03", "Hàu nướng", "100k"],
+          ["04", "Cá nướng", "200k"],
+          ["05", "Ba chỉ nướng", "130k"],
+          ["06", "Dồi sụn nướng", "130k"],
+          ["07", "Lòng nướng", "80k"],
+          ["08", "Cật nướng", "100k"],
+          ["09", "Thập cẩm nướng", "150k"]
+        ]
+      },
+      {
+        id: "page-mon-xao",
+        title: "🥘 Món xào",
+        shortTitle: "🥘 Xào",
+        items: [
+          ["01", "Rau xào", "40k"],
+          ["02", "Ếch xào măng", "120k"],
+          ["03", "Ngựa xào rau", "130k"],
+          ["04", "Bắp bò xào rau", "130k"],
+          ["05", "Chó xào lăn", "130k"],
+          ["06", "Xách xào", "150k"],
+          ["07", "Lòng xào dưa", "80k"],
+          ["08", "Quai lạc xào rau", "150k"],
+          ["09", "Mướp đắng xào trứng", "60k"],
+          ["10", "Mực xào", "200k"],
+          ["11", "Mực nấu chua", "200k"],
+          ["12", "Mực hấp", "200k"]
+        ]
+      },
+      {
+        id: "page-mon-chien",
+        title: "🍳 Món chiên",
+        shortTitle: "🍳 Chiên",
+        items: [
+          ["01", "Ếch rang muối", "120k"],
+          ["02", "Gà rang muối", "150k"],
+          ["03", "Gà chiên mắm", "150k"],
+          ["04", "Vịt rang riềng", "130k"],
+          ["05", "Chân gà chiên mắm", "100k"],
+          ["06", "Sú lợn chiên mắm", "130k"],
+          ["07", "Tôm rang muối", "130k"],
+          ["08", "Cá trứng chiên lá lốt", "130k"],
+          ["10", "Châu chấu chiên", "120k"],
+          ["11", "Cá bống chiên lá lốt", "120k"],
+          ["12", "Ba chỉ rang riềng", "130k"],
+          ["13", "Sườn chao móc mật", "150k"],
+          ["14", "Quai lạc chao móc mật", "150k"]
+        ]
+      },
+      {
+        id: "page-mon-lau",
+        title: "🍲 Lẩu",
+        shortTitle: "🍲 Lẩu",
+        items: [
+          ["01", "Lẩu thái thập cẩm", "500k"],
+          ["02", "Lẩu ếch", "400k-600k"],
+          ["03", "Lẩu xương đầu", "400k"]
+        ]
+      },
+      {
+        id: "page-com-my",
+        title: "🍛 Cơm mỳ",
+        shortTitle: "🍛 Cơm mỳ",
+        items: [
+          ["01", "Cơm rang thập cẩm", "60k"],
+          ["02", "Cơm rang dưa bò", "80k"],
+          ["03", "Cơm rang hải sản", "100k"],
+          ["04", "Mì xào", "60k"],
+          ["05", "Canh chua cá rìa", "100k"],
+          ["06", "Canh trứng", "60k"]
+        ]
+      },
+      {
+        id: "page-do-uong",
+        title: "🥤 Đồ uống",
+        shortTitle: "🥤 Đồ uống",
+        items: [
+          ["01", "Bia hơi", "8k"],
+          ["02", "Bia lon", "13k"],
+          ["03", "Bia chai", "14k"],
+          ["04", "Nước ngọt", "15k"],
+          ["05", "Nước lọc", "10k"],
+          ["07", "Rượu", "30k"],
+          ["08", "Thuốc lá", "20k"]
+        ]
+      }
+    ];
+
+    const state = {
+      cart: {},
+      notes: {},
+      activeTab: MENU[0].id,
+      search: "",
+      globalNote: "",
+      sending: false
+    };
+
+    const els = {
+      tabs: document.getElementById("tabs"),
+      slider: document.getElementById("slider"),
+      ban: document.getElementById("ban"),
+      totalItems: document.getElementById("total-items"),
+      cartSubtitle: document.getElementById("cart-subtitle"),
+      cartSummary: document.getElementById("cart-summary"),
+      cartOverlay: document.getElementById("cart-overlay"),
+      cartList: document.getElementById("cart-list"),
+      emptyCartState: document.getElementById("empty-cart-state"),
+      cartTableLabel: document.getElementById("cart-table-label"),
+      cartStats: document.getElementById("cart-stats"),
+      globalNote: document.getElementById("global-note"),
+      searchInput: document.getElementById("search-input")
+    };
+
+    function slugify(text) {
+      return text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function getStorageAll() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function getCurrentTableKey() {
+      return (els.ban.value || "__default__").trim();
+    }
+
+    function saveDraft(showToastMessage = false) {
+      const tableKey = getCurrentTableKey();
+      const all = getStorageAll();
+      all[tableKey] = {
+        cart: state.cart,
+        notes: state.notes,
+        globalNote: state.globalNote,
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      if (showToastMessage) toast("Đã lưu tạm đơn cho bàn này.", "success");
+    }
+
+    function loadDraftForCurrentTable() {
+      const tableKey = getCurrentTableKey();
+      const all = getStorageAll();
+      const draft = all[tableKey];
+      state.cart = draft?.cart || {};
+      state.notes = draft?.notes || {};
+      state.globalNote = draft?.globalNote || "";
+      els.globalNote.value = state.globalNote;
+      renderCounts();
+      renderCart();
+    }
+
+    function clearCurrentTableDraft() {
+      const tableKey = getCurrentTableKey();
+      const all = getStorageAll();
+      delete all[tableKey];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }
+
+    function getItemMeta(name) {
+      for (const section of MENU) {
+        for (const item of section.items) {
+          if (item[1] === name) {
+            return { no: item[0], name: item[1], price: item[2], section: section.title };
+          }
+        }
+      }
+      return { no: "", name, price: "", section: "" };
+    }
+
+    function getVisibleItems(items) {
+      const q = state.search.trim().toLowerCase();
+      if (!q) return items;
+      return items.filter((item) => item[1].toLowerCase().includes(q) || item[2].toLowerCase().includes(q));
+    }
+
+    function renderApp() {
+      renderTabs();
+      renderPages();
+      setupObservers();
+      renderCounts();
+      renderCart();
+    }
+
+    function renderTabs() {
+      els.tabs.innerHTML = MENU.map((section, index) => `
+        <button class="tab-btn ${index === 0 ? "active" : ""}" type="button" data-tab="${section.id}">${section.shortTitle}</button>
+      `).join("");
+
+      els.tabs.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToTab(btn.dataset.tab, true);
+        });
+      });
+    }
+
+    function renderPages() {
+      els.slider.innerHTML = MENU.map((section) => {
+        const visibleItems = getVisibleItems(section.items);
+        return `
+          <section class="page" id="${section.id}" data-page="${section.id}">
+            <div class="section-card">
+              <div class="section-head">
+                <div>
+                  <h2>${section.title}</h2>
+                  <span>${visibleItems.length}/${section.items.length} món hiển thị</span>
+                </div>
+                <span>Vuốt ngang để đổi nhóm</span>
+              </div>
+              ${visibleItems.length ? `
+                <div class="items">
+                  ${visibleItems.map(([no, name, price]) => {
+                    const key = slugify(name);
+                    const count = state.cart[name] || 0;
+                    return `
+                      <article class="item" data-name="${name.toLowerCase()}">
+                        <div class="item-main">
+                          <div class="item-no">${no}</div>
+                          <div class="item-name">${name}</div>
+                          <div class="item-sub">Món phục vụ nhanh cho bàn nhậu</div>
+                        </div>
+                        <div class="item-right">
+                          <div class="price">${price}</div>
+                          <div class="qty-box">
+                            <button class="qty-btn" type="button" data-action="minus" data-item="${name}" aria-label="Giảm ${name}">−</button>
+                            <span class="qty-count" id="count-${key}">${count}</span>
+                            <button class="qty-btn" type="button" data-action="add" data-item="${name}" aria-label="Tăng ${name}">+</button>
+                          </div>
+                        </div>
+                      </article>
+                    `;
+                  }).join("")}
+                </div>
+              ` : `<div class="empty-state">Không có món nào khớp từ khóa tìm kiếm.</div>`}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      els.slider.querySelectorAll("[data-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const item = button.dataset.item;
+          const action = button.dataset.action;
+          if (action === "add") addItem(item);
+          if (action === "minus") minusItem(item);
+        });
+      });
+    }
+
+    function addItem(name) {
+      state.cart[name] = (state.cart[name] || 0) + 1;
+      renderCounts();
+      renderCart();
+      saveDraft();
+    }
+
+    function minusItem(name) {
+      if (!state.cart[name]) return;
+      state.cart[name] -= 1;
+      if (state.cart[name] <= 0) {
+        delete state.cart[name];
+        delete state.notes[name];
+      }
+      renderCounts();
+      renderCart();
+      saveDraft();
+    }
+
+    function renderCounts() {
+      document.querySelectorAll(".qty-count").forEach((el) => el.textContent = "0");
+      let total = 0;
+      let lines = 0;
+      for (const [name, qty] of Object.entries(state.cart)) {
+        const counter = document.getElementById(`count-${slugify(name)}`);
+        if (counter) counter.textContent = String(qty);
+        total += qty;
+        lines += 1;
+      }
+      els.totalItems.textContent = String(total);
+      els.cartSubtitle.textContent = total > 0
+        ? `${lines} món khác nhau • ${getCurrentTableKey() === "__default__" ? "chưa chọn bàn" : getCurrentTableKey()}`
+        : "Chưa có món nào trong giỏ";
+      els.cartSummary.style.display = total > 0 ? "flex" : "none";
+    }
+
+    function renderCart() {
+      const entries = Object.entries(state.cart);
+      els.cartTableLabel.textContent = getCurrentTableKey() === "__default__" ? "Chưa chọn bàn" : `Bàn: ${getCurrentTableKey()}`;
+      els.globalNote.value = state.globalNote;
+      els.emptyCartState.classList.toggle("hidden", entries.length !== 0);
+      if (!entries.length) {
+        els.cartList.innerHTML = "";
+        els.cartStats.innerHTML = `Tổng: <strong>0</strong> món`;
+        return;
+      }
+
+      let total = 0;
+      els.cartList.innerHTML = entries.map(([name, qty]) => {
+        total += qty;
+        const meta = getItemMeta(name);
+        const note = state.notes[name] || "";
+        return `
+          <div class="cart-item">
+            <div>
+              <h4>${meta.name}</h4>
+              <div class="cart-item-meta">${meta.price} • SL x${qty}</div>
+              <textarea class="note-area" rows="3" data-note-for="${meta.name}" placeholder="Ghi chú riêng cho món này, ví dụ: ít cay, không hành, ra sau...">${escapeHtml(note)}</textarea>
+            </div>
+            <div class="cart-side">
+              <button class="ghost-btn" type="button" data-cart-action="minus" data-item="${meta.name}">Bớt 1</button>
+              <button class="action-btn" type="button" data-cart-action="add" data-item="${meta.name}">Thêm 1</button>
+              <button class="mini-btn" type="button" data-cart-action="remove" data-item="${meta.name}">Xóa món</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      els.cartStats.innerHTML = `Tổng: <strong>${total}</strong> món • <strong>${entries.length}</strong> dòng món`;
+
+      els.cartList.querySelectorAll("[data-cart-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.dataset.item;
+          const action = btn.dataset.cartAction;
+          if (action === "add") addItem(name);
+          if (action === "minus") minusItem(name);
+          if (action === "remove") {
+            delete state.cart[name];
+            delete state.notes[name];
+            renderCounts();
+            renderCart();
+            saveDraft();
+          }
+        });
+      });
+
+      els.cartList.querySelectorAll("[data-note-for]").forEach((area) => {
+        area.addEventListener("input", (e) => {
+          const key = e.target.dataset.noteFor;
+          state.notes[key] = e.target.value.trim();
+          if (!state.notes[key]) delete state.notes[key];
+          saveDraft();
+        });
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function goToTab(tabId, smooth = false) {
+      const page = document.getElementById(tabId);
+      if (!page) return;
+      state.activeTab = tabId;
+      updateActiveTab();
+      els.slider.scrollTo({ left: page.offsetLeft, behavior: smooth ? "smooth" : "auto" });
+    }
+
+    function updateActiveTab() {
+      els.tabs.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+        if (btn.dataset.tab === state.activeTab) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    }
+
+    let observer;
+    function setupObservers() {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.dataset?.page) {
+          state.activeTab = visible.target.dataset.page;
+          updateActiveTab();
+        }
+      }, {
+        root: els.slider,
+        threshold: [0.55, 0.75]
+      });
+
+      els.slider.querySelectorAll(".page").forEach((page) => observer.observe(page));
+    }
+
+    function openCart(show) {
+      els.cartOverlay.style.display = show ? "block" : "none";
+      els.cartOverlay.setAttribute("aria-hidden", show ? "false" : "true");
+      document.body.style.overflow = show ? "hidden" : "";
+      if (show) renderCart();
+    }
+
+    function buildOrderPayload() {
+      const table = (els.ban.value || "").trim();
+      const lines = Object.entries(state.cart).map(([name, qty]) => ({
+        name,
+        quantity: qty,
+        note: state.notes[name] || "",
+        price: getItemMeta(name).price
+      }));
+      const mon = lines.map((item) => {
+        const noteText = item.note ? ` (${item.note})` : "";
+        return `${item.name} x${item.quantity}${noteText}`;
+      }).join(", ");
+
+      return {
+        ban: table,
+        mon,
+        ghiChu: state.globalNote,
+        details: lines,
+        tongMon: lines.reduce((sum, item) => sum + item.quantity, 0),
+        createdAt: new Date().toISOString(),
+        source: "web-order-promax"
+      };
+    }
+
+    async function sendOrder() {
+      const table = (els.ban.value || "").trim();
+      if (!table) {
+        toast("Bạn cần chọn hoặc nhập tên bàn trước khi gửi.", "error");
+        els.ban.focus();
+        return;
+      }
+      if (!Object.keys(state.cart).length) {
+        toast("Giỏ hàng đang trống, chưa có món để gửi.", "error");
+        return;
+      }
+      if (state.sending) return;
+
+      state.sending = true;
+      document.getElementById("send-btn").textContent = "Đang gửi...";
+      const payload = buildOrderPayload();
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        toast(`Đã gửi đơn cho ${table}.`, "success");
+        clearCurrentTableDraft();
+        state.cart = {};
+        state.notes = {};
+        state.globalNote = "";
+        els.globalNote.value = "";
+        renderCounts();
+        renderCart();
+        openCart(false);
+      } catch (error) {
+        console.error(error);
+        toast("Không gửi được đơn. Kiểm tra lại mạng hoặc Apps Script.", "error");
+      } finally {
+        state.sending = false;
+        document.getElementById("send-btn").textContent = "Gửi nhà bếp ngay";
+      }
+    }
+
+    function resetCurrentTable() {
+      state.cart = {};
+      state.notes = {};
+      state.globalNote = "";
+      els.globalNote.value = "";
+      clearCurrentTableDraft();
+      renderCounts();
+      renderCart();
+      toast("Đã xóa dữ liệu tạm của bàn hiện tại.", "success");
+    }
+
+    function clearSearch() {
+      state.search = "";
+      els.searchInput.value = "";
+      renderPages();
+      setupObservers();
+      updateActiveTab();
+      goToTab(state.activeTab, false);
+      renderCounts();
+    }
+
+    function toast(message, type = "success") {
+      const wrap = document.getElementById("toast-wrap");
+      const div = document.createElement("div");
+      div.className = `toast ${type}`;
+      div.textContent = message;
+      wrap.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = "0";
+        div.style.transform = "translateY(-6px)";
+        setTimeout(() => div.remove(), 220);
+      }, 2200);
+    }
+
+    els.globalNote.addEventListener("input", (e) => {
+      state.globalNote = e.target.value.trim();
+      saveDraft();
+    });
+
+    els.ban.addEventListener("change", loadDraftForCurrentTable);
+    els.ban.addEventListener("blur", loadDraftForCurrentTable);
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value.trim();
+      const current = state.activeTab;
+      renderPages();
+      setupObservers();
+      state.activeTab = current;
+      updateActiveTab();
+      goToTab(current, false);
+      renderCounts();
+    });
+
+    document.getElementById("clear-search-btn").addEventListener("click", clearSearch);
+    document.getElementById("open-cart-btn").addEventListener("click", () => openCart(true));
+    document.getElementById("close-cart-btn").addEventListener("click", () => openCart(false));
+    document.getElementById("send-btn").addEventListener("click", sendOrder);
+    document.getElementById("save-draft-btn").addEventListener("click", () => saveDraft(true));
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      state.cart = {};
+      state.notes = {};
+      renderCounts();
+      renderCart();
+      saveDraft();
+    });
+    document.getElementById("reset-table-btn").addEventListener("click", resetCurrentTable);
+
+    els.cartOverlay.addEventListener("click", (e) => {
+      if (e.target === els.cartOverlay) openCart(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") openCart(false);
+    });
+
+    renderApp();
+    loadDraftForCurrentTable();
+  </script>
+</body>
+</html>
